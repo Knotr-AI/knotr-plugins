@@ -1,5 +1,16 @@
 # Publishing Knotr plugins
 
+## CI and local validation
+
+GitHub Actions runs on every pull request and on pushes to `main`:
+
+```bash
+python3 scripts/check-manifests.py
+KNOTR_DEMO_RECORDING_URL='https://example.com/knotr-plugin-ci-demo.mp4' ./scripts/zip-openai-plugin.sh
+```
+
+`check-manifests.py` parses JSON manifests, keeps Knotr Connect versions in sync, checks MCP URLs and skill symlinks, and ensures committed `knotr/plugin.json` omits review-only fields. The zip script is the OpenAI package integration test (schemas, skills, logo, test cases). Pushes to `main` also upload `dist/knotr-plugin-*.zip` as a short-lived workflow artifact.
+
 ## Version bumps
 
 1. Update `version` in:
