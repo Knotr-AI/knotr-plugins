@@ -1,0 +1,29 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check manifests
+        run: python3 scripts/check-manifests.py
+
+      - name: Build OpenAI plugin zip
+        env:
+          KNOTR_DEMO_RECORDING_URL: https://example.com/knotr-plugin-ci-demo.mp4
+        run: ./scripts/zip-openai-plugin.sh
+
+      - name: Upload OpenAI package artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: knotr-openai-plugin-zip
+          path: dist/knotr-plugin-*.zip
+          retention-days: 14
