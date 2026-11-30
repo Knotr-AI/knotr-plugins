@@ -2,7 +2,7 @@
 name: use-knotr-artifacts
 description: >-
   Create and manage Knotr Artifacts over MCP (list_artifact_types,
-  create_or_update_artifact, collections). Use when saving Cursor canvases,
+  create_or_update_artifact, collections). Use when saving Grok Build canvases,
   markdown docs, or HTML/React rewrites as durable shareable outputs. Prefer
   knotr-save-artifact for an explicit save.
 ---
@@ -20,7 +20,7 @@ Set link visibility when the user asks to share.
 
 | Source | artifact_type | content_format | source_kind | Body |
 |--------|---------------|----------------|-------------|------|
-| Cursor `.canvas.tsx` | `page` | `tsx` | `cursor_canvas` | Paste TSX unchanged |
+| Grok Build `.canvas.tsx` | `page` | `tsx` | `cursor_canvas` | Paste TSX unchanged |
 | Long-form markdown | `document` | `markdown` | `markdown` | Markdown source |
 | Static HTML (no scripts) | `page` | `html` | `html_static` | HTML |
 | Claude/Gemini interactive HTML/React | — | — | `html_interactive` | **Rewrite** to `page`+`tsx` |

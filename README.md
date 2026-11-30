@@ -1,12 +1,12 @@
 # Knotr plugins
 
-Official [Knotr](https://knotr.ai) plugins for **Cursor**, **Claude Code**, and the **ChatGPT / Codex** plugin directory.
+Official [Knotr](https://knotr.ai) plugins for **Grok Build (formerly Cursor)**, **Claude Code**, and the **ChatGPT / Codex** plugin directory.
 
 ## Plugins
 
 | Plugin | Purpose |
 |--------|---------|
-| [`knotr-connect`](./knotr-connect) | Cursor and Claude Code: Knotr MCP server and domain skills (skills, knowledge, artifacts, style). |
+| [`knotr-connect`](./knotr-connect) | Grok Build and Claude Code: Knotr MCP server and domain skills (skills, knowledge, artifacts, style). |
 | [`knotr`](./knotr) | ChatGPT and Codex directory ZIP. Reuses the same MCP URL, logo, and domain skills. |
 
 ## Install
@@ -15,16 +15,16 @@ Install **Knotr Connect**, then authorize the bundled MCP server. OAuth runs at 
 
 MCP URL: `https://knotr.ai/mcp/v1`
 
-### Cursor
+### Grok Build
 
-Clone this repo and load the plugin locally under `~/.cursor/plugins/local/` per [Cursor plugins docs](https://cursor.com/docs/plugins), or install it from a marketplace that tracks this repo:
+Clone this repo and load the plugin locally under `~/.cursor/plugins/local/` per [Grok Build plugins docs](https://cursor.com/docs/plugins), or install it from a marketplace that tracks this repo:
 
 ```bash
 git clone https://github.com/Knotr-AI/knotr-plugins.git
-# Then point Cursor at knotr-plugins/knotr-connect (or the repo marketplace manifest)
+# Then point Grok Build at knotr-plugins/knotr-connect (or the repo marketplace manifest)
 ```
 
-Cursor discovers `knotr-connect/mcp.json` and prompts you to authorize `https://knotr.ai/mcp/v1`. Call **about-me** to confirm the session.
+Grok Build discovers `knotr-connect/mcp.json` and prompts you to authorize `https://knotr.ai/mcp/v1`. Call **about-me** to confirm the session.
 
 ### Claude Code
 
@@ -53,10 +53,10 @@ In the Knotr app: **Skill marketplaces** → add GitHub repo `Knotr-AI/knotr-plu
 ## Layout
 
 ```text
-.cursor-plugin/marketplace.json   # Cursor multi-plugin marketplace
+.cursor-plugin/marketplace.json   # Grok Build multi-plugin marketplace
 .claude-plugin/marketplace.json   # Claude Code + Knotr importer
-knotr-connect/                    # Cursor + Claude MCP config and domain skills
-knotr-connect/mcp.json            # Cursor remote MCP (https://knotr.ai/mcp/v1)
+knotr-connect/                    # Grok Build + Claude MCP config and domain skills
+knotr-connect/mcp.json            # Grok Build remote MCP (https://knotr.ai/mcp/v1)
 knotr-connect/.mcp.json           # Claude Code remote MCP (same URL)
 knotr/                            # ChatGPT + Codex plugin root (zip this)
 knotr/plugin.json                 # Agent Plugins manifest and listing metadata
@@ -65,7 +65,7 @@ knotr/mcp.json                    # streamable-http MCP (https://knotr.ai/mcp/v1
 
 ### ChatGPT and Codex
 
-[`knotr/`](./knotr) is the upload package for the plugin directory. It does not change how Cursor or Claude Code load `knotr-connect`.
+[`knotr/`](./knotr) is the upload package for the plugin directory. It does not change how Grok Build or Claude Code load `knotr-connect`.
 
 ```bash
 cp knotr/plugin.local.json.example knotr/plugin.local.json  # gitignored; set demo_recording_url

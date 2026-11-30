@@ -9,7 +9,7 @@ description: >-
 # Save artifact to Knotr
 
 1. Confirm profile MCP is connected (`mcp_write`).
-2. Map the source (Cursor canvas → `page`+`tsx`; long markdown → `document`;
+2. Map the source (Grok Build canvas → `page`+`tsx`; long markdown → `document`;
    static HTML → `page`+`html`; interactive Claude/Gemini → rewrite to
    `page`+`tsx`). Call `list_artifact_types` if unsure.
 3. Call `create_or_update_artifact` with title, `artifact_type`,
