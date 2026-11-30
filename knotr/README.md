@@ -2,7 +2,7 @@
 
 Portable [Agent Plugins](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json) package for the ChatGPT and Codex plugin directory. Zip this folder and upload it. Do not zip the repository root.
 
-Cursor and Claude Code keep using [`knotr-connect`](../knotr-connect). This package does not replace those manifests.
+Grok Build (formerly Cursor) and Claude Code keep using [`knotr-connect`](../knotr-connect). This package does not replace those manifests.
 
 ## What is in the upload
 
